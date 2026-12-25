@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lớp đối tượng Rectangle</title>
+</head>
+
+<body>
+    <h2>Mô tả hình chữ nhật (Rectangle)</h2>
+    <canvas id="myCanvas" width="400" height="250" style="border: 1px solid #333;"></canvas>
+    <div id="result" style="margin-top: 15px; font-family: Arial, sans-serif; font-size: 16px;"></div>
+
+    <script>
+        class Rectangle {
+            constructor(length, width) {
+                this.length = length;
+                this.width = width;
+            }
+
+            getArea() {
+                return this.length * this.width;
+            }
+
+            getPerimeter() {
+                return 2 * (this.length + this.width);
+            }
+
+            draw(canvasId) {
+                let canvas = document.getElementById(canvasId);
+                let ctx = canvas.getContext("2d");
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = "#3498db";
+                ctx.fillRect(20, 20, this.length, this.width);
+            }
+        }
+
+        let myRect = new Rectangle(150, 80);
+
+        myRect.draw("myCanvas");
+
+        myRect.length = 250;
+        myRect.width = 120;
+
+        myRect.draw("myCanvas");
+
+        let area = myRect.getArea();
+        let perimeter = myRect.getPerimeter();
+
+        document.getElementById("result").innerHTML =
+            "Chiều dài mới: " + myRect.length + "<br>" +
+            "Chiều rộng mới: " + myRect.width + "<br>" +
+            "<b>Diện tích:</b> " + area + "<br>" +
+            "<b>Chu vi:</b> " + perimeter;
+    </script>
+</body>
+
+</html>
